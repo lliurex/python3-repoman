@@ -16,7 +16,8 @@ except:
 
 CONFDIR="/usr/share/repoman/sources.d"
 SOURCESDIR="/etc/apt/sources.list.d"
-TRUSTEDDIR="/etc/apt/trusted.gpg.d"
+#TRUSTEDDIR="/etc/apt/trusted.gpg.d"
+TRUSTEDDIR="/usr/share/keyrings"
 
 class _configManager():
 	def __init__(self):
@@ -93,7 +94,7 @@ class _configManager():
 						sortrepos[key].update({"available":self._isMirrorEnabled()})
 					if "mirror" not in key.lower():
 						if "ubuntu" in key.lower():
-							tfile="ubuntu-keyring-2018-archive.gpg"
+							tfile="ubuntu-archive-keyring.gpg"
 						else:
 							tfile="lliurex-archive-keyring.gpg"
 						sortrepos[key].update({"Signed-By":os.path.join(TRUSTEDDIR,tfile)})
